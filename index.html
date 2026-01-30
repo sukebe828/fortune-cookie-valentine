@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Love Fortune | Unlock Your Destiny</title>
+    <meta name="description" content="Crack open a Valentine's fortune cookie to reveal your romantic destiny.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        valentine: {
+                            pink: '#FF69B4',   /* Hot Pink */
+                            soft: '#FFDEE9',   /* Soft Pink Background */
+                            deep: '#880E4F',   /* Deep Red Text */
+                            red: '#D32F2F',    /* Standard Red */
+                            cream: '#FFF0F5',  /* Lavender Blush */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Pacifico', 'cursive'],
+                        body: ['Quicksand', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body
+    class="bg-gradient-to-br from-valentine-soft to-purple-100 min-h-screen flex flex-col items-center justify-center text-valentine-deep selection:bg-valentine-pink selection:text-white overflow-hidden relative">
+
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="heart-bg absolute top-10 left-10 text-valentine-pink opacity-20 text-4xl animate-float"
+            style="animation-delay: 0s;"><i class="fas fa-heart"></i></div>
+        <div class="heart-bg absolute bottom-20 right-20 text-valentine-red opacity-20 text-6xl animate-float"
+            style="animation-delay: 1s;"><i class="fas fa-heart"></i></div>
+        <div class="heart-bg absolute top-1/2 left-1/4 text-valentine-pink opacity-10 text-8xl animate-float"
+            style="animation-delay: 2s;"><i class="fas fa-heart"></i></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-md px-6 text-center">
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-5xl md:text-6xl font-heading text-valentine-deep mb-2 drop-shadow-sm">Love Fortune</h1>
+            <p class="text-lg md:text-xl font-body text-valentine-deep/80">Tap the cookie to reveal your destiny ❤️</p>
+        </header>
+
+        <!-- Cookie Container -->
+        <div id="cookie-container"
+            class="cursor-pointer relative group transition-transform duration-300 hover:scale-105 active:scale-95">
+            <!-- Glow Effect -->
+            <div
+                class="absolute inset-0 bg-valentine-pink blur-3xl opacity-20 group-hover:opacity-40 transition-opacity rounded-full">
+            </div>
+
+            <!-- Cookie Image -->
+            <div id="cookie" class="relative z-10 animate-float drop-shadow-2xl">
+                <img src="cookie.png" alt="Heart Shaped Fortune Cookie" class="w-64 h-64 object-contain mx-auto">
+            </div>
+
+            <!-- Tap Hint -->
+            <div id="tap-hint"
+                class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm font-bold tracking-widest text-valentine-pink animate-pulse">
+                TAP ME
+            </div>
+        </div>
+
+        <!-- Fortune Card (Hidden Initially) -->
+        <div id="fortune-card" class="hidden transform scale-95 opacity-0 transition-all duration-500 ease-out">
+            <div
+                class="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white/50 relative overflow-hidden">
+                <!-- Decorative Quotes -->
+                <i class="fas fa-quote-left absolute top-4 left-4 text-valentine-pink/20 text-4xl"></i>
+                <i class="fas fa-quote-right absolute bottom-4 right-4 text-valentine-pink/20 text-4xl"></i>
+
+                <h2 class="text-2xl font-heading text-valentine-pink mb-4">Your Fortune</h2>
+                <p id="fortune-text"
+                    class="text-xl font-body font-medium leading-relaxed mb-6 min-h-[80px] flex items-center justify-center">
+                    <!-- Text injected by JS -->
+                </p>
+
+                <div class="flex gap-3 justify-center">
+                    <button id="reset-btn"
+                        class="bg-valentine-pink hover:bg-valentine-deep text-white font-bold py-2 px-6 rounded-full transition-colors shadow-lg hover:shadow-xl flex items-center gap-2">
+                        <i class="fas fa-redo"></i> Again
+                    </button>
+                    <button id="share-btn"
+                        class="bg-white hover:bg-gray-50 text-valentine-pink border border-valentine-pink font-bold py-2 px-6 rounded-full transition-colors shadow-sm hover:shadow-md flex items-center gap-2">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-4 w-full text-center text-sm text-valentine-deep/60 z-10 font-body">
+        Made with <i class="fas fa-heart text-valentine-red animate-pulse"></i> by Antigravity
+    </footer>
+
+    <!-- Audio (Optional) -->
+    <!-- <audio id="crack-sound" src="crack.mp3"></audio> -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
